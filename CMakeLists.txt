@@ -1,17 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
 project(sonyLinux C)
 set(CMAKE_C_STANDARD 11)
-# The portable core is src_SonyHeadphones. A consumer that already added it (target sonyCore) is respected;
-# otherwise SONY_CORE_DIR (default: the sibling checkout, or the submodule at ./core) is used.
-set(SONY_CORE_DIR "" CACHE PATH "Folder src_SonyHeadphones/core")
+# The portable core is src_SonyHeadphones, a submodule of this repository. A consumer that already added it (target
+# sonyCore) is respected; SONY_CORE_DIR overrides the checkout.
+set(SONY_CORE_DIR "${CMAKE_CURRENT_LIST_DIR}/src_SonyHeadphones" CACHE PATH "Folder src_SonyHeadphones")
 if(NOT TARGET sonyCore)
-  if(NOT SONY_CORE_DIR)
-    if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/core/CMakeLists.txt")
-      set(SONY_CORE_DIR "${CMAKE_CURRENT_LIST_DIR}/core")
-    else()
-      get_filename_component(SONY_CORE_DIR "${CMAKE_CURRENT_LIST_DIR}/../src_SonyHeadphones/core" ABSOLUTE)
-    endif()
-  endif()
   add_subdirectory(${SONY_CORE_DIR} sonyCore)
 endif()
 add_library(sonyLinux STATIC src/sony_linux.c)
